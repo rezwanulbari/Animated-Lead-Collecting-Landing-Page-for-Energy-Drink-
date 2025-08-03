@@ -1,0 +1,120 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  height: 100%;
+  font-family: sans-serif;
+  background: #000;
+  overflow: hidden;
+}
+
+/*video-background*/
+
+.video-background{
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.video-background video{
+  position: absolute;
+  min-height: 60%;
+  min-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: cover;
+}
+
+.video-background .content{
+  position: relative;
+  z-index: 1; 
+  color: #ffffff;
+  padding: 2 0vh;
+}
+
+.video-bg {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+video {
+  object-fit: cover;
+  width: 100vw;
+  height: 100vh;
+}
+
+.overlay {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+}
+
+.flash-text {
+  font-size: 2rem;
+  opacity: 0;
+  animation: flash 1s ease-in-out forwards;
+}
+
+@keyframes flash {
+  0% { opacity: 0; transform: translateY(20px); }
+  50% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-20px); }
+}
+
+.bolt {
+  width: 30px;
+  height: 100px;
+  background: yellow;
+  clip-path: polygon(30% 0%, 70% 0%, 50% 50%, 80% 50%, 30% 100%, 50% 50%, 20% 50%);
+  opacity: 0;
+  animation: bolt 1s ease-in forwards;
+}
+
+@keyframes bolt {
+  0% { opacity: 0; transform: scaleY(0); }
+  50% { opacity: 1; transform: scaleY(1.3); }
+  100% { opacity: 1; transform: scaleY(1); }
+}
+
+.big-title {
+  font-size: 4rem;
+  margin-top: 20px;
+  opacity: 0;
+  animation: showTitle 1s ease-in forwards;
+}
+
+@keyframes showTitle {
+  to { opacity: 1; }
+}
+
+form {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+input {
+  padding: 10px;
+  font-size: 1rem;
+  margin-bottom: 10px;
+  width: 250px;
+}
+
+button[type="submit"] {
+  padding: 10px 20px;
+  font-size: 1rem;
+  background: yellow;
+  color: #000;
+  border: none;
+  cursor: pointer;
+}
